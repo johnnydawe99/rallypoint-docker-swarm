@@ -1,0 +1,97 @@
+version: '3.8'
+
+services:
+  web:
+    image: ${IMAGE_REGISTRY}/volley-results-web:1.0.1
+    ports:
+      - target: 80
+        published: 8080
+        protocol: tcp
+        mode: ingress
+    networks:
+      - public
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/healthz"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+    deploy:
+      replicas: 1
+      restart_policy:
+        condition: any
+        delay: 5s
+      update_config:
+        order: start-first
+
+  api:
+    image: ${IMAGE_REGISTRY}/volley-results-api:1.0.0
+    environment:
+      PORT: '3000'
+      DB_HOST: db
+      DB_PORT: '5432'
+      DB_USER: volley
+      DB_NAME: volley
+      DB_PASSWORD_FILE: /run/secrets/volley_db_password
+    secrets:
+      - volley_db_password
+    networks:
+      - public
+      - private
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 20s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+    deploy:
+      replicas: 2
+      restart_policy:
+        condition: any
+        delay: 5s
+      update_config:
+        parallelism: 1
+        order: start-first
+        failure_action: rollback
+
+  db:
+    image: postgres:16.9-alpine
+    environment:
+      POSTGRES_DB: volley
+      POSTGRES_USER: volley
+      POSTGRES_PASSWORD_FILE: /run/secrets/volley_db_password
+    secrets:
+      - volley_db_password
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    networks:
+      - private
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U volley -d volley"]
+      interval: 20s
+      timeout: 5s
+      start_period: 30s
+      retries: 3
+    deploy:
+      replicas: 1
+      placement:
+        constraints:
+          - node.role == manager
+      restart_policy:
+        condition: any
+        delay: 5s
+      update_config:
+        order: stop-first
+
+networks:
+  public:
+    driver: overlay
+  private:
+    driver: overlay
+    internal: true
+
+volumes:
+  db_data:
+
+secrets:
+  volley_db_password:
+    external: true

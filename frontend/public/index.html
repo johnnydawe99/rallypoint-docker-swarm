@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101c2b">
+  <title>RallyPoint – röplabda eredmények</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="./" aria-label="RallyPoint kezdőlap"><span class="brand-mark">◈</span><span>Rally<span class="brand-accent">Point</span><small>MATCH CENTER</small></span></a>
+      <div class="side-label">MŰSORFÜZET</div>
+      <nav aria-label="Fő navigáció">
+        <a class="nav-link active" href="#merkozesek"><span>▦</span> Mérkőzések</a>
+        <a class="nav-link" href="#uj-merkozes"><span>＋</span> Új mérkőzés</a>
+      </nav>
+      <div class="sidebar-note"><span class="live-dot"></span> Az adatok élőben frissíthetők.<br><small>Röplabda mérkőzések, egy helyen.</small></div>
+    </aside>
+
+    <main id="merkozesek">
+      <header class="topbar"><span>RÖPLABDA / EREDMÉNYNYILVÁNTARTÁS</span><span class="top-status"><span class="live-dot"></span> Élő adatbázis</span></header>
+      <div class="content">
+        <section class="hero"><div class="hero-copy"><span class="eyebrow">A PÁLYÁN TÚL IS KÉPBEN</span><h1>Az összes mérkőzés.<br><em>Egyetlen nézetben.</em></h1><p>Rögzítsd a meccseket, kövesd a játszmákat, és nézd vissza az eredményeket bármikor.</p><a class="primary-button" href="#uj-merkozes">＋ &nbsp; Új mérkőzés</a></div><div class="hero-art" aria-hidden="true"><div class="court-line court-one"></div><div class="court-line court-two"></div><div class="ball"><span></span><span></span><span></span></div></div></section>
+
+        <section class="stats" aria-label="Összesítés"><div class="stat"><div class="stat-icon blue">▦</div><div><span>ÖSSZES MÉRKŐZÉS</span><strong id="stat-total">0</strong></div></div><div class="stat"><div class="stat-icon green">✓</div><div><span>LEJÁTSZOTT</span><strong id="stat-finished">0</strong></div></div><div class="stat"><div class="stat-icon orange">◷</div><div><span>TERVEZETT</span><strong id="stat-upcoming">0</strong></div></div></section>
+
+        <section class="matches" aria-labelledby="matches-heading"><div class="section-heading"><div><span class="eyebrow dark">MÉRKŐZÉSKÖZPONT</span><h2 id="matches-heading">Mérkőzések</h2></div><button id="refresh-button" class="ghost-button" type="button">↻ &nbsp; Frissítés</button></div><div class="toolbar"><div class="tabs" role="group" aria-label="Mérkőzésszűrő"><button type="button" class="tab selected" data-filter="all">Mind</button><button type="button" class="tab" data-filter="finished">Lejátszott</button><button type="button" class="tab" data-filter="scheduled">Tervezett</button></div><label class="search"><span>⌕</span><input id="search" type="search" placeholder="Csapat keresése…" aria-label="Csapat keresése"></label></div><div id="match-list" class="match-list" aria-live="polite"></div></section>
+
+        <section class="form-section" id="uj-merkozes" aria-labelledby="form-heading"><div class="section-heading"><div><span class="eyebrow dark">ADATRÖGZÍTÉS</span><h2 id="form-heading">Új mérkőzés</h2></div><span class="form-badge">RÖPLABDA</span></div><form id="match-form"><div class="form-grid"><label>Hazai csapat<input name="homeTeam" required maxlength="80" placeholder="pl. Vasas SC"></label><label>Vendégcsapat<input name="awayTeam" required maxlength="80" placeholder="pl. Békéscsaba"></label><label>Kezdés<input name="startsAt" type="datetime-local" required></label><label>Helyszín<input name="venue" maxlength="120" placeholder="pl. Budapest, sportcsarnok"></label></div><fieldset class="status-field"><legend>Állapot</legend><label class="radio-card"><input type="radio" name="status" value="scheduled" checked><span><b>Tervezett mérkőzés</b><small>Az eredmény később rögzíthető</small></span></label><label class="radio-card"><input type="radio" name="status" value="finished"><span><b>Lejátszott mérkőzés</b><small>Játszmánkénti pontszámokkal</small></span></label></fieldset><div id="sets-panel" hidden><div class="sets-heading"><div><strong>Játszmák eredményei</strong><small>Három nyert játszma dönt. A játszmát legalább két ponttal kell nyerni.</small></div><button id="add-set" class="ghost-button" type="button">＋ Játszma</button></div><div id="sets-list"></div></div><div id="form-message" class="form-message" role="status" hidden></div><div class="form-actions"><button id="cancel-edit" class="ghost-button" type="button" hidden>Mégse</button><button id="submit-button" class="primary-button" type="submit">Mérkőzés mentése →</button></div></form></section>
+      </div>
+      <footer>RallyPoint · Röplabda eredményközpont</footer>
+    </main>
+  </div>
+</body>
+</html>

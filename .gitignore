@@ -1,0 +1,6 @@
+.pdfdeps/
+.venv/
+backend/node_modules/
+*.log
+.env
+evidence/
