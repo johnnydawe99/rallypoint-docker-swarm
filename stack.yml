@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   web:
-    image: ${IMAGE_REGISTRY}/volley-results-web:1.0.1
+    image: ${IMAGE_REGISTRY}/volley-results-web:1.0.2
     ports:
       - target: 80
         published: 8080
