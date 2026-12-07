@@ -21,7 +21,7 @@ flowchart LR
 | `api` | Üzleti logika, REST API, healthcheck | `public`, `private` overlay | 2 | nincs |
 | `db` | Tartós adattárolás | `private` overlay | 1 | nincs |
 
-Az API a `db` nevet használja, a web az `api` nevet; csak a webes belépési pont publikus. Az adatbázis jelszava külső Docker secretben van. A `db_data` névvel ellátott volume az adatokat a konténer újralétrehozása után is megőrzi **ugyanazon a node-on**. A stack a DB-t manager node-ra rögzíti; több manager esetén a lokális volume nem replikálódik. Többnode-os, node-hibát is túlélő telepítéshez megosztott tárhely vagy megfelelő volume driver és célzott placement szükséges.
+Az API a `db` nevet használja, a web az `api` nevet; csak a webes belépési pont publikus. Az adatbázis jelszava külső Docker secretben van. A `db_data` névvel ellátott volume az adatokat a konténer újralétrehozása után is megőrzi **ugyanazon a node-on**. A stack a DB-t manager node-ra rögzíti.
 
 ## Előfeltételek
 
