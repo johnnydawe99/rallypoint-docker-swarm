@@ -42,9 +42,9 @@ docker run -d --restart always -p 5000:5000 --name volley-registry registry:2.8.
 
 $env:IMAGE_REGISTRY = 'localhost:5000'
 docker build -t "$env:IMAGE_REGISTRY/volley-results-api:1.0.0" ./backend
-docker build -t "$env:IMAGE_REGISTRY/volley-results-web:1.0.1" ./frontend
+docker build -t "$env:IMAGE_REGISTRY/volley-results-web:1.0.3" ./frontend
 docker push "$env:IMAGE_REGISTRY/volley-results-api:1.0.0"
-docker push "$env:IMAGE_REGISTRY/volley-results-web:1.0.1"
+docker push "$env:IMAGE_REGISTRY/volley-results-web:1.0.3"
 
 $dbPassword = Read-Host 'Adatbázis jelszó' -AsSecureString
 $plainPassword = [System.Net.NetworkCredential]::new('', $dbPassword).Password
